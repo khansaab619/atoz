@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX LADDER CO. — Built to Reach Further</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/DrawSVGPlugin.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+
+<style>
+  :root {
+    --orange: #FF5A1F;
+    --orange-dim: #cc4818;
+    --gold: #E8C547;
+    --dark: #0A0A08;
+    --dark2: #111110;
+    --dark3: #1A1A17;
+    --steel: #2C2C28;
+    --text: #E8E8E0;
+    --muted: #888880;
+    --white: #F5F5EE;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--orange);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: normal;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,90,31,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.12s ease;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 48px;
+    background: linear-gradient(to bottom, rgba(10,10,8,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--orange);
+    border: none;
+    padding: 12px 24px;
+    cursor: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--gold); transform: translateY(-1px); }
+
+  /* HERO */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    height: auto;
+    display: flex;
+    align-items: center;
+    overflow: visible;
+    background: var(--dark);
+    padding: 120px 0 80px;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,90,31,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,90,31,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.8;
+    overflow: hidden;
+    border-radius: 0;
+  }
+
+  .hero-noise {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 48px;
+    max-width: 55%;
+    margin-left: 4vw;
+    flex-shrink: 0;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 7.5vw, 130px);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+
+  .hero-title .line {
+    display: block;
+    transform: translateY(110%);
+  }
+
+  .hero-title .line-accent { color: var(--orange); }
+
+  .hero-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 400px;
+    margin-bottom: 36px;
+    opacity: 0;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    opacity: 0;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--orange);
+    border: none;
+    padding: 16px 32px;
+    cursor: none;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold); }
+
+  .btn-ghost {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 16px 32px;
+    cursor: none;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+
+  /* HERO SVG LADDER */
+  .hero-ladder-wrap {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 260px;
+    padding-right: 4vw;
+    opacity: 0;
+  }
+
+  #hero-ladder {
+    width: clamp(180px, 22vw, 360px);
+    max-width: 100%;
+    filter: drop-shadow(0 0 40px rgba(255,90,31,0.15));
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: -48px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+  }
+  .scroll-hint span {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--orange), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  /* STATS BAR */
+  #stats {
+    background: var(--dark3);
+    border-top: 1px solid var(--steel);
+    border-bottom: 1px solid var(--steel);
+    padding: 32px 48px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 16px;
+    border-right: 1px solid var(--steel);
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+    color: var(--orange);
+    letter-spacing: 2px;
+  }
+
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* PRODUCTS SECTION */
+  #products {
+    padding: 120px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 80px;
+  }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 88px);
+    line-height: 0.95;
+    letter-spacing: 1px;
+    color: var(--white);
+  }
+
+  .section-sub {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 300px;
+    line-height: 1.7;
+    text-align: right;
+  }
+
+  /* PRODUCT CARDS */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .product-card {
+    background: var(--dark2);
+    border: 1px solid var(--steel);
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  .product-card:hover {
+    border-color: var(--orange);
+  }
+
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .product-card:hover::before { transform: scaleX(1); }
+
+  .product-card-svg {
+    width: 100%;
+    height: 180px;
+    margin-bottom: 32px;
+  }
+
+  .product-type {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .product-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1;
+  }
+
+  .product-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  .product-specs {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  .spec {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .spec-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 16px;
+    color: var(--white);
+    font-weight: 700;
+  }
+
+  .spec-key {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .product-link {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap 0.2s;
+  }
+  .product-link:hover { gap: 14px; }
+  .product-link::after { content: '→'; }
+
+  /* SAFETY SECTION */
+  #safety {
+    background: var(--dark3);
+    padding: 120px 48px;
+    position: relative;
+    border-top: 1px solid var(--steel);
+  }
+
+  .safety-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .safety-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #safety-ladder {
+    width: 320px;
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  .safety-badge {
+    position: absolute;
+    background: var(--orange);
+    color: var(--dark);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    padding: 10px 18px;
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  .badge-1 { top: 20%; left: -20px; }
+  .badge-2 { bottom: 25%; right: -20px; }
+  .badge-3 { top: 55%; left: -40px; }
+
+  .safety-content 
+
+  .safety-features {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .safety-feat {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--steel);
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  .feat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--orange);
+    line-height: 1;
+    min-width: 44px;
+  }
+
+  .feat-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .feat-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* FIND US SECTION */
+  #find-us {
+    padding: 120px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .find-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 80px;
+  }
+
+  .retailer-card {
+    background: var(--dark2);
+    border: 1px solid var(--steel);
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    transition: all 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .retailer-card:hover {
+    border-color: var(--orange);
+    background: rgba(255,90,31,0.05);
+  }
+
+  .retailer-icon {
+    width: 56px; height: 56px;
+    background: var(--steel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 24px;
+  }
+
+  .retailer-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .retailer-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    background: var(--orange);
+    padding: 18px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-inner {
+    display: inline-flex;
+    animation: marquee 20s linear infinite;
+    gap: 0;
+  }
+
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 4px;
+    color: var(--dark);
+    padding: 0 40px;
+  }
+
+  .marquee-sep {
+    color: rgba(0,0,0,0.3);
+    padding: 0 8px;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* CONTACT / FOOTER */
+  #contact {
+    background: var(--dark2);
+    padding: 100px 48px 60px;
+    border-top: 1px solid var(--steel);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+    padding-top: 60px;
+    border-top: 1px solid var(--steel);
+  }
+
+  .contact-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .contact-title span { color: var(--orange); }
+
+  .contact-info {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .contact-info a { color: var(--orange); text-decoration: none; }
+
+  .footer-col-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 24px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .footer-links a {
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+
+  .footer-bottom {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--steel);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+
+  /* PRELOADER */
+  #preloader {
+    position: fixed;
+    inset: 0;
+    background: var(--dark);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .preload-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 8px;
+    color: var(--white);
+  }
+  .preload-logo span { color: var(--orange); }
+
+  .preload-bar-wrap {
+    width: 200px;
+    height: 1px;
+    background: var(--steel);
+  }
+
+  .preload-bar {
+    height: 100%;
+    background: var(--orange);
+    width: 0%;
+    transition: width 0.05s linear;
+  }
+
+  .preload-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links, .nav-cta { display: none; }
+    #hero { flex-direction: column; padding: 100px 0 60px; justify-content: center; }
+    .hero-content { padding: 0 24px; margin-left: 0; max-width: 100%; }
+    .hero-ladder-wrap { padding-right: 0; min-width: unset; max-width: 200px; margin: 32px auto 0; }
+    #hero-ladder { width: 160px; }
+    #stats { grid-template-columns: repeat(2,1fr); padding: 24px; }
+    #products { padding: 80px 24px; }
+    .products-grid { grid-template-columns: 1fr; }
+    .section-header { flex-direction: column; align-items: flex-start; }
+    .section-sub { text-align: left; }
+    .safety-grid { grid-template-columns: 1fr; }
+    #safety-ladder { width: 220px; }
+    .find-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    #find-us, #safety, #contact { padding: 80px 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    .marquee-inner { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="preload-logo">A TO Z TRADERS<span>.</span></div>
+  <div class="preload-bar-wrap"><div class="preload-bar" id="preload-bar"></div></div>
+  <div class="preload-num" id="preload-num">0%</div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">A TO Z TRADERS<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#safety">Safety</a></li>
+    <li><a href="#find-us">Find Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Get a Quote</button>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-noise"></div>
+
+  <div class="hero-content">
+    <p class="hero-tag">— Since 2000 · Indian Made</p>
+    <h1 class="hero-title">
+      <span class="line">BUILT</span>
+      <span class="line">TO<span class="line-accent"> REACH</span></span>
+      <span class="line">FURTHER.</span>
+    </h1>
+    <p class="hero-sub">Industrial-grade ladders engineered for professionals who can't afford to compromise. From step ladders to heavy-duty extensions — crafted from certified aluminum and fiberglass.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">Explore Products</a>
+      <a href="#find-us" class="btn-ghost">Find a Retailer</a>
+    </div>
+  </div>
+
+  <!-- HERO LADDER SVG -->
+  <div class="hero-ladder-wrap" id="hero-ladder-wrap">
+    <svg id="hero-ladder" viewBox="0 0 240 580" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Left rail -->
+      <line id="hl-left" x1="40" y1="20" x2="20" y2="560" stroke="#FF5A1F" stroke-width="8" stroke-linecap="round"/>
+      <!-- Right rail -->
+      <line id="hl-right" x1="200" y1="20" x2="220" y2="560" stroke="#FF5A1F" stroke-width="8" stroke-linecap="round"/>
+      <!-- Rungs -->
+      <line id="hl-r1"  x1="43"  y1="60"  x2="197" y2="60"  stroke="#E8E8E0" stroke-width="5" stroke-linecap="round"/>
+      <line id="hl-r2"  x1="42"  y1="113" x2="198" y2="113" stroke="#E8E8E0" stroke-width="5" stroke-linecap="round"/>
+      <line id="hl-r3"  x1="41"  y1="166" x2="199" y2="166" stroke="#E8E8E0" stroke-width="5" stroke-linecap="round"/>
+      <line id="hl-r4"  x1="40"  y1="219" x2="200" y2="219" stroke="#E8E8E0" stroke-width="5" stroke-linecap="round"/>
+      <line id="hl-r5"  x1="39"  y1="272" x2="201" y2="272" stroke="#E8E8E0" stroke-width="5" stroke-linecap="round"/>
+      <line id="hl-r6"  x1="38"  y1="325" x2="202" y2="325" stroke="#E8E8E0" stroke-width="5" stroke-linecap="round"/>
+      <line id="hl-r7"  x1="37"  y1="378" x2="203" y2="378" stroke="#E8E8E0" stroke-width="5" stroke-linecap="round"/>
+      <line id="hl-r8"  x1="36"  y1="431" x2="204" y2="431" stroke="#E8E8E0" stroke-width="5" stroke-linecap="round"/>
+      <line id="hl-r9"  x1="35"  y1="484" x2="205" y2="484" stroke="#E8E8E0" stroke-width="5" stroke-linecap="round"/>
+      <line id="hl-r10" x1="30"  y1="537" x2="210" y2="537" stroke="#E8E8E0" stroke-width="5" stroke-linecap="round"/>
+      <!-- Diagonal brace -->
+      <line id="hl-brace" x1="40" y1="200" x2="200" y2="400" stroke="rgba(255,90,31,0.3)" stroke-width="2" stroke-dasharray="8 6" stroke-linecap="round"/>
+      <!-- Top cap -->
+      <rect id="hl-cap" x="30" y="10" width="180" height="16" rx="3" fill="#FF5A1F" opacity="0.9"/>
+      <!-- Feet -->
+      <rect id="hl-fl" x="10" y="552" width="26" height="14" rx="4" fill="#E8C547"/>
+      <rect id="hl-fr" x="204" y="552" width="26" height="14" rx="4" fill="#E8C547"/>
+      <!-- Glow circle -->
+      <circle id="hl-glow" cx="120" cy="290" r="110" fill="rgba(255,90,31,0.04)"/>
+    </svg>
+  </div>
+
+  <div class="scroll-hint" id="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stat-item">
+    <div class="stat-num" data-target="38">0</div>
+    <div class="stat-label">Years Manufacturing</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="47">0</div>
+    <div class="stat-label">Product Models</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="500">0</div>
+    <div class="stat-label">Max Load (lbs)</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="12">0</div>
+    <div class="stat-label">ANSI Certifications</div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner" id="marquee">
+    <span class="marquee-item">STEP LADDERS <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">EXTENSION LADDERS <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">TELESCOPING LADDERS <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">PLATFORM LADDERS <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">MULTI-POSITION <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">FIBERGLASS SERIES <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">INDUSTRIAL GRADE <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">STEP LADDERS <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">EXTENSION LADDERS <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">TELESCOPING LADDERS <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">PLATFORM LADDERS <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">MULTI-POSITION <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">FIBERGLASS SERIES <span class="marquee-sep">◆</span></span>
+    <span class="marquee-item">INDUSTRIAL GRADE <span class="marquee-sep">◆</span></span>
+  </div>
+</div>
+
+<!-- ═══════════════════ PRODUCTS ═══════════════════ -->
+<section id="products">
+  <div class="section-header">
+    <div>
+      <p class="section-tag">— Our Range</p>
+      <h2 class="section-title">THE<br>LINEUP.</h2>
+    </div>
+    <p class="section-sub">Every model engineered for a specific purpose. Zero compromise on load capacity or material integrity.</p>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- CARD 1: STEP -->
+    <div class="product-card">
+      <svg class="product-card-svg" viewBox="0 0 200 180" fill="none">
+        <!-- Step ladder A-frame -->
+        <line class="prod-svg-line" x1="100" y1="10" x2="40" y2="170" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round"/>
+        <line class="prod-svg-line" x1="100" y1="10" x2="160" y2="170" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round"/>
+        <!-- Steps -->
+        <line class="prod-svg-line" x1="76" y1="60"  x2="124" y2="60"  stroke="#E8E8E0" stroke-width="4" stroke-linecap="round"/>
+        <line class="prod-svg-line" x1="67" y1="100" x2="133" y2="100" stroke="#E8E8E0" stroke-width="4" stroke-linecap="round"/>
+        <line class="prod-svg-line" x1="56" y1="140" x2="144" y2="140" stroke="#E8E8E0" stroke-width="4" stroke-linecap="round"/>
+        <!-- Top platform -->
+        <rect class="prod-svg-rect" x="82" y="10" width="36" height="10" rx="2" fill="#E8C547"/>
+        <!-- Spreader bar -->
+        <line class="prod-svg-line" x1="70" y1="110" x2="130" y2="110" stroke="rgba(255,90,31,0.4)" stroke-width="2" stroke-dasharray="6 4"/>
+        <!-- Feet -->
+        <circle cx="40" cy="170" r="5" fill="#444" stroke="#E8C547" stroke-width="2"/>
+        <circle cx="160" cy="170" r="5" fill="#444" stroke="#E8C547" stroke-width="2"/>
+      </svg>
+      <div class="product-type">Type I · Aluminum</div>
+      <div class="product-name">STEP PRO</div>
+      <p class="product-desc">The workhorse for any job site or garage. Anti-slip treads, wide platform top, and tool slots built in. Available 4ft to 12ft.</p>
+      <div class="product-specs">
+        <div class="spec">
+          <span class="spec-val">375</span>
+          <span class="spec-key">Max lbs</span>
+        </div>
+        <div class="spec">
+          <span class="spec-val">12ft</span>
+          <span class="spec-key">Max height</span>
+        </div>
+        <div class="spec">
+          <span class="spec-val">18 lbs</span>
+          <span class="spec-key">Weight</span>
+        </div>
+      </div>
+      <a href="#" class="product-link">View Full Specs</a>
+    </div>
+
+    <!-- CARD 2: EXTENSION -->
+    <div class="product-card">
+      <svg class="product-card-svg" viewBox="0 0 200 180" fill="none">
+        <!-- Extension ladder - two sections offset -->
+        <line class="prod-svg-line" x1="60" y1="10" x2="50" y2="170" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round"/>
+        <line class="prod-svg-line" x1="110" y1="10" x2="100" y2="170" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round"/>
+        <!-- Upper rungs -->
+        <line class="prod-svg-line" x1="61" y1="30"  x2="109" y2="30"  stroke="#E8E8E0" stroke-width="4" stroke-linecap="round"/>
+        <line class="prod-svg-line" x1="60" y1="58"  x2="110" y2="58"  stroke="#E8E8E0" stroke-width="4" stroke-linecap="round"/>
+        <line class="prod-svg-line" x1="59" y1="86"  x2="111" y2="86"  stroke="#E8E8E0" stroke-width="4" stroke-linecap="round"/>
+        <!-- Second section -->
+        <line class="prod-svg-line" x1="90" y1="80" x2="80" y2="170" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+        <line class="prod-svg-line" x1="150" y1="80" x2="140" y2="170" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+        <!-- Lower rungs -->
+        <line class="prod-svg-line" x1="88" y1="110" x2="148" y2="110" stroke="#E8E8E0" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+        <line class="prod-svg-line" x1="86" y1="138" x2="150" y2="138" stroke="#E8E8E0" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+        <line class="prod-svg-line" x1="84" y1="163" x2="142" y2="163" stroke="#E8E8E0" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+        <!-- Extension arrows -->
+        <path d="M115 40 L125 30 L135 40" stroke="#E8C547" stroke-width="2" fill="none"/>
+        <path d="M115 70 L125 80 L135 70" stroke="#E8C547" stroke-width="2" fill="none"/>
+      </svg>
+      <div class="product-type">Type IA · Fiberglass</div>
+      <div class="product-name">EXTEND 28</div>
+      <p class="product-desc">Dual-section extension for high-reach jobs. Rope-and-pulley locking system, D-rung design, and heavy-duty swivel safety shoes.</p>
+      <div class="product-specs">
+        <div class="spec">
+          <span class="spec-val">300</span>
+          <span class="spec-key">Max lbs</span>
+        </div>
+        <div class="spec">
+          <span class="spec-val">28ft</span>
+          <span class="spec-key">Max reach</span>
+        </div>
+        <div class="spec">
+          <span class="spec-val">31 lbs</span>
+          <span class="spec-key">Weight</span>
+        </div>
+      </div>
+      <a href="#" class="product-link">View Full Specs</a>
+    </div>
+
+    <!-- CARD 3: MULTI-POSITION -->
+    <div class="product-card">
+      <svg class="product-card-svg" viewBox="0 0 200 180" fill="none">
+        <!-- Multi-position / scaffold form -->
+        <line class="prod-svg-line" x1="30" y1="40" x2="80" y2="170" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round"/>
+        <line class="prod-svg-line" x1="170" y1="40" x2="120" y2="170" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round"/>
+        <line class="prod-svg-line" x1="30" y1="40" x2="170" y2="40" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round"/>
+        <!-- Rungs left side -->
+        <line class="prod-svg-line" x1="32" y1="70"  x2="78" y2="70"  stroke="#E8E8E0" stroke-width="4" stroke-linecap="round"/>
+        <line class="prod-svg-line" x1="38" y1="105" x2="82" y2="105" stroke="#E8E8E0" stroke-width="4" stroke-linecap="round"/>
+        <line class="prod-svg-line" x1="45" y1="140" x2="88" y2="140" stroke="#E8E8E0" stroke-width="4" stroke-linecap="round"/>
+        <!-- Rungs right -->
+        <line class="prod-svg-line" x1="122" y1="70"  x2="168" y2="70"  stroke="#E8E8E0" stroke-width="4" stroke-linecap="round"/>
+        <line class="prod-svg-line" x1="118" y1="105" x2="162" y2="105" stroke="#E8E8E0" stroke-width="4" stroke-linecap="round"/>
+        <line class="prod-svg-line" x1="112" y1="140" x2="155" y2="140" stroke="#E8E8E0" stroke-width="4" stroke-linecap="round"/>
+        <!-- Scaffold plank -->
+        <rect class="prod-svg-rect" x="78" y="162" width="44" height="10" rx="2" fill="#E8C547"/>
+        <!-- Hinges -->
+        <circle cx="100" cy="40" r="7" fill="#333" stroke="#FF5A1F" stroke-width="2"/>
+        <circle cx="80" cy="170" r="5" fill="#333" stroke="#E8C547" stroke-width="2"/>
+        <circle cx="120" cy="170" r="5" fill="#333" stroke="#E8C547" stroke-width="2"/>
+      </svg>
+      <div class="product-type">Type IAA · Aluminum</div>
+      <div class="product-name">MULTI-PRO</div>
+      <p class="product-desc">Six configurations in one. Use as A-frame, extension, staircase, scaffold base, or two sawhorses. Hinge-lock rated at 500 lbs.</p>
+      <div class="product-specs">
+        <div class="spec">
+          <span class="spec-val">500</span>
+          <span class="spec-key">Max lbs</span>
+        </div>
+        <div class="spec">
+          <span class="spec-val">6-in-1</span>
+          <span class="spec-key">Configs</span>
+        </div>
+        <div class="spec">
+          <span class="spec-val">24 lbs</span>
+          <span class="spec-key">Weight</span>
+        </div>
+      </div>
+      <a href="#" class="product-link">View Full Specs</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════ SAFETY ═══════════════════ -->
+<section id="safety">
+  <div class="safety-grid">
+    <div class="safety-visual">
+      <svg id="safety-ladder" viewBox="0 0 260 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Rails with gradient glow -->
+        <defs>
+          <linearGradient id="railGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF5A1F"/>
+            <stop offset="100%" stop-color="#E8C547"/>
+          </linearGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <line x1="50" y1="20" x2="30" y2="480" stroke="url(#railGrad)" stroke-width="10" stroke-linecap="round" filter="url(#glow)"/>
+        <line x1="210" y1="20" x2="230" y2="480" stroke="url(#railGrad)" stroke-width="10" stroke-linecap="round" filter="url(#glow)"/>
+        <!-- Rungs -->
+        <line id="sr1"  x1="53" y1="60"  x2="207" y2="60"  stroke="#E8E8E0" stroke-width="6" stroke-linecap="round"/>
+        <line id="sr2"  x1="52" y1="113" x2="208" y2="113" stroke="#E8E8E0" stroke-width="6" stroke-linecap="round"/>
+        <line id="sr3"  x1="50" y1="166" x2="210" y2="166" stroke="#E8E8E0" stroke-width="6" stroke-linecap="round"/>
+        <line id="sr4"  x1="49" y1="219" x2="211" y2="219" stroke="#E8E8E0" stroke-width="6" stroke-linecap="round"/>
+        <line id="sr5"  x1="47" y1="272" x2="213" y2="272" stroke="#E8E8E0" stroke-width="6" stroke-linecap="round"/>
+        <line id="sr6"  x1="45" y1="325" x2="215" y2="325" stroke="#E8E8E0" stroke-width="6" stroke-linecap="round"/>
+        <line id="sr7"  x1="43" y1="378" x2="217" y2="378" stroke="#E8E8E0" stroke-width="6" stroke-linecap="round"/>
+        <line id="sr8"  x1="40" y1="431" x2="220" y2="431" stroke="#E8E8E0" stroke-width="6" stroke-linecap="round"/>
+        <!-- Anti-slip indicators -->
+        <rect x="53" y="56" width="154" height="8" rx="2" fill="rgba(232,197,71,0.3)" stroke="#E8C547" stroke-width="1"/>
+        <rect x="52" y="109" width="156" height="8" rx="2" fill="rgba(232,197,71,0.3)" stroke="#E8C547" stroke-width="1"/>
+        <rect x="50" y="162" width="160" height="8" rx="2" fill="rgba(232,197,71,0.3)" stroke="#E8C547" stroke-width="1"/>
+        <!-- Feet pads -->
+        <ellipse cx="30" cy="484" rx="20" ry="8" fill="#E8C547" opacity="0.9"/>
+        <ellipse cx="230" cy="484" rx="20" ry="8" fill="#E8C547" opacity="0.9"/>
+        <!-- Top cap -->
+        <rect x="35" y="10" width="190" height="18" rx="4" fill="#FF5A1F"/>
+      </svg>
+      <div class="safety-badge badge-1">ANSI A14.2</div>
+      <div class="safety-badge badge-2">OSHA 1926</div>
+      <div class="safety-badge badge-3">Type IAA Rated</div>
+    </div>
+
+    <div class="safety-content">
+      <p class="section-tag">— Safety First</p>
+      <h2 class="section-title">ZERO<br>COMPROMISE.</h2>
+      <div class="safety-features">
+        <div class="safety-feat">
+          <div class="feat-num">01</div>
+          <div>
+            <div class="feat-title">Anti-Slip Tread System</div>
+            <p class="feat-desc">Grooved aluminum rungs with grip-coat surface. Tested to 3× rated load with zero slip under wet conditions.</p>
+          </div>
+        </div>
+        <div class="safety-feat">
+          <div class="feat-num">02</div>
+          <div>
+            <div class="feat-title">Dual-Lock Hinge System</div>
+            <p class="feat-desc">Spring-loaded hinges with secondary mechanical lock. No single point of failure — both must release simultaneously.</p>
+          </div>
+        </div>
+        <div class="safety-feat">
+          <div class="feat-num">03</div>
+          <div>
+            <div class="feat-title">Swivel Safety Feet</div>
+            <p class="feat-desc">360° pivoting rubber feet adapt to any surface angle. Tested on concrete, wood, and uneven terrain.</p>
+          </div>
+        </div>
+        <div class="safety-feat">
+          <div class="feat-num">04</div>
+          <div>
+            <div class="feat-title">ANSI & OSHA Certified</div>
+            <p class="feat-desc">Every model meets or exceeds ANSI A14.2 and OSHA 1926.1053 standards before it leaves our facility.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FIND US ═══════════════════ -->
+<section id="find-us">
+  <div class="section-header">
+    <div>
+      <p class="section-tag">— Distribution</p>
+      <h2 class="section-title">FIND<br>AN A TO Z TRADERS.</h2>
+    </div>
+    <p class="section-sub">Available at 2,400+ retail locations nationwide and through our authorized distributor network.</p>
+  </div>
+
+  <div class="find-grid">
+    <a class="retailer-card" href="#">
+      <div class="retailer-icon">🏠</div>
+      <div>
+        <div class="retailer-name">HOME DEPOT</div>
+        <div class="retailer-sub">800+ locations · In-store & online</div>
+      </div>
+    </a>
+    <a class="retailer-card" href="#">
+      <div class="retailer-icon">🔧</div>
+      <div>
+        <div class="retailer-name">LOWE'S</div>
+        <div class="retailer-sub">600+ locations · Full range stocked</div>
+      </div>
+    </a>
+    <a class="retailer-card" href="#">
+      <div class="retailer-icon">🏗️</div>
+      <div>
+        <div class="retailer-name">FASTENAL</div>
+        <div class="retailer-sub">Industrial & commercial supply</div>
+      </div>
+    </a>
+    <a class="retailer-card" href="#">
+      <div class="retailer-icon">📦</div>
+      <div>
+        <div class="retailer-name">AMAZON</div>
+        <div class="retailer-sub">Prime eligible · Select models</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════ CONTACT / FOOTER ═══════════════════ -->
+<section id="contact">
+  <p class="section-tag">— Get In Touch</p>
+  <h2 class="contact-title">LET'S TALK<br><span>LADDERS.</span></h2>
+
+  <div class="contact-grid">
+    <div>
+      <p class="contact-info">
+        Bulk orders, custom specifications, OEM partnerships, or just a quote — we respond within one business day.<br><br>
+        📍 4820 Industrial Cherlaplly, C OH 43228<br>
+        📞 <a href="tel:+16142000000">(614) 200-0000</a><br>
+        ✉️ <a href="mailto:sales@apexladder.com">sales@atoztrader.com</a>
+      </p>
+    </div>
+    <div>
+      <div class="footer-col-title">Products</div>
+      <ul class="footer-links">
+        <li><a href="#">Step Pro Series</a></li>
+        <li><a href="#">Extension Ladders</a></li>
+        <li><a href="#">Multi-Position</a></li>
+        <li><a href="#">Platform Ladders</a></li>
+        <li><a href="#">Accessories</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Apex</a></li>
+        <li><a href="#">Safety Standards</a></li>
+        <li><a href="#">Warranty</a></li>
+        <li><a href="#">Dealer Program</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 A TO Z TRADERS CO. ALL RIGHTS RESERVED.</div>
+    <div class="nav-logo" style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;color:var(--white)">A TO Z TRADERS<span style="color:var(--orange)">.</span></div>
+  </div>
+</section>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* ─── CURSOR ─── */
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  gsap.to(cursor, { x: mx, y: my, duration: 0.05 });
+});
+
+(function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.querySelectorAll('a,button,.product-card,.retailer-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    gsap.to(cursor, { width: 20, height: 20, background: '#E8C547', duration: 0.2 });
+    gsap.to(ring, { width: 56, height: 56, borderColor: 'rgba(232,197,71,0.6)', duration: 0.2 });
+  });
+  el.addEventListener('mouseleave', () => {
+    gsap.to(cursor, { width: 12, height: 12, background: '#FF5A1F', duration: 0.2 });
+    gsap.to(ring, { width: 36, height: 36, borderColor: 'rgba(255,90,31,0.5)', duration: 0.2 });
+  });
+});
+
+/* ─── PRELOADER ─── */
+const bar = document.getElementById('preload-bar');
+const num = document.getElementById('preload-num');
+const preloader = document.getElementById('preloader');
+let prog = 0;
+
+const interval = setInterval(() => {
+  prog += Math.random() * 18;
+  if (prog >= 100) { prog = 100; clearInterval(interval); }
+  bar.style.width = prog + '%';
+  num.textContent = Math.floor(prog) + '%';
+  if (prog === 100) {
+    setTimeout(() => {
+      gsap.to(preloader, {
+        yPercent: -100, duration: 0.8, ease: 'power3.inOut',
+        onComplete: () => { preloader.style.display = 'none'; initAnimations(); }
+      });
+    }, 300);
+  }
+}, 60);
+
+/* ─── HERO ANIMATIONS ─── */
+function initAnimations() {
+
+  // Hero ladder draw
+  const heroLadderWrap = document.getElementById('hero-ladder-wrap');
+  gsap.set(heroLadderWrap, { opacity: 1 });
+
+  const heroLines = ['#hl-left','#hl-right','#hl-cap','#hl-fl','#hl-fr','#hl-brace',
+    '#hl-r1','#hl-r2','#hl-r3','#hl-r4','#hl-r5',
+    '#hl-r6','#hl-r7','#hl-r8','#hl-r9','#hl-r10'];
+
+  heroLines.forEach(sel => {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    const len = el.getTotalLength ? el.getTotalLength() : 200;
+    gsap.set(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 });
+  });
+
+  const heroTL = gsap.timeline({ delay: 0.2 });
+  heroTL
+    .to('#hl-left, #hl-right', { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' })
+    .to('#hl-cap', { strokeDashoffset: 0, duration: 0.3, ease: 'power1.out' }, '-=0.3')
+    .to('#hl-fl, #hl-fr', { strokeDashoffset: 0, duration: 0.3, ease: 'power1.out' }, '-=0.1')
+    .to(['#hl-r1','#hl-r2','#hl-r3','#hl-r4','#hl-r5',
+         '#hl-r6','#hl-r7','#hl-r8','#hl-r9','#hl-r10'],
+      { strokeDashoffset: 0, duration: 0.08, stagger: 0.09, ease: 'power1.out' }, '-=0.5')
+    .to('#hl-brace', { strokeDashoffset: 0, duration: 0.5, ease: 'power1.out' }, '-=0.2')
+    // Hero text
+    .to('.hero-tag', { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0.4)
+    .to('.line', { y: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out' }, 0.6)
+    .to('.hero-sub', { opacity: 1, duration: 0.6, ease: 'power2.out' }, 1.2)
+    .to('.hero-btns', { opacity: 1, duration: 0.6, ease: 'power2.out' }, 1.4)
+    .to('#scroll-hint', { opacity: 1, duration: 0.5 }, 1.6);
+
+  // Floating ladder
+  gsap.to('#hero-ladder', {
+    y: -16,
+    duration: 3.5,
+    ease: 'sine.inOut',
+    yoyo: true,
+    repeat: -1,
+    delay: 1.8
+  });
+  gsap.to('#hl-glow', {
+    opacity: 0.08,
+    scale: 1.15,
+    duration: 3,
+    ease: 'sine.inOut',
+    yoyo: true,
+    repeat: -1,
+    transformOrigin: 'center',
+    delay: 1.8
+  });
+
+  /* ─── STATS ─── */
+  gsap.to('.stat-item', {
+    opacity: 1, y: 0, stagger: 0.1, duration: 0.7, ease: 'power2.out',
+    scrollTrigger: { trigger: '#stats', start: 'top 85%' }
+  });
+
+  // Count-up numbers
+  document.querySelectorAll('.stat-num').forEach(el => {
+    const target = +el.dataset.target;
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 85%',
+      once: true,
+      onEnter: () => {
+        gsap.to({ val: 0 }, {
+          val: target,
+          duration: 1.8,
+          ease: 'power2.out',
+          onUpdate: function() { el.textContent = Math.floor(this.targets()[0].val); },
+          onComplete: () => { el.textContent = target; }
+        });
+      }
+    });
+  });
+
+  /* ─── PRODUCTS ─── */
+  gsap.to('.product-card', {
+    opacity: 1, y: 0, stagger: 0.15, duration: 0.7, ease: 'power2.out',
+    scrollTrigger: { trigger: '.products-grid', start: 'top 80%' }
+  });
+
+  // SVG lines in product cards — stagger draw
+  document.querySelectorAll('.product-card-svg').forEach(svg => {
+    const lines = svg.querySelectorAll('line');
+    lines.forEach(line => {
+      const len = line.getTotalLength ? line.getTotalLength() : 150;
+      gsap.set(line, { strokeDasharray: len, strokeDashoffset: len });
+    });
+    gsap.to(svg.querySelectorAll('line'), {
+      strokeDashoffset: 0, duration: 0.6, stagger: 0.07, ease: 'power2.out',
+      scrollTrigger: { trigger: svg, start: 'top 85%' }
+    });
+  });
+
+  /* ─── SAFETY ─── */
+  gsap.to('#safety-ladder', {
+    opacity: 1, scale: 1, duration: 0.8, ease: 'back.out(1.4)',
+    scrollTrigger: { trigger: '#safety', start: 'top 70%' }
+  });
+
+  // Rung pulse effect
+  const safetyRungs = ['#sr1','#sr2','#sr3','#sr4','#sr5','#sr6','#sr7','#sr8'];
+  ScrollTrigger.create({
+    trigger: '#safety',
+    start: 'top 70%',
+    once: true,
+    onEnter: () => {
+      gsap.fromTo(safetyRungs, 
+        { scaleX: 0, transformOrigin: 'left center' },
+        { scaleX: 1, stagger: 0.07, duration: 0.4, ease: 'power2.out', delay: 0.3 }
+      );
+    }
+  });
+
+  // Safety badges
+  const badges = document.querySelectorAll('.safety-badge');
+  gsap.to(badges, {
+    opacity: 1, x: 0, stagger: 0.2, duration: 0.5, ease: 'power2.out',
+    scrollTrigger: { trigger: '#safety-ladder', start: 'top 70%' }
+  });
+
+  // Safety features
+  gsap.to('.safety-feat', {
+    opacity: 1, x: 0, stagger: 0.12, duration: 0.6, ease: 'power2.out',
+    scrollTrigger: { trigger: '.safety-features', start: 'top 80%' }
+  });
+
+  /* ─── FIND US RETAILERS ─── */
+  gsap.to('.retailer-card', {
+    opacity: 1, y: 0, stagger: 0.1, duration: 0.6, ease: 'power2.out',
+    scrollTrigger: { trigger: '.find-grid', start: 'top 80%' }
+  });
+
+  /* ─── HERO PARALLAX ─── */
+  gsap.to('#hero-ladder', {
+    y: -40,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '#hero',
+      start: 'top top',
+      end: 'bottom top',
+      scrub: true
+    }
+  });
+
+  gsap.to('.hero-content', {
+    y: 50, opacity: 0.3,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '#hero',
+      start: 'top top',
+      end: 'bottom top',
+      scrub: true
+    }
+  });
+
+  /* ─── SECTION TITLES SLIDE ─── */
+  document.querySelectorAll('.section-title').forEach(el => {
+    gsap.from(el, {
+      xPercent: -5, opacity: 0, duration: 0.8, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 85%' }
+    });
+  });
+}
+</script>
+</body>
+</html>
